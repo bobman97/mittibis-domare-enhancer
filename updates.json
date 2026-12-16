@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "mittibis-domare-enhancer@innebandy.local": {
+      "updates": [
+        {
+          "version": "2.1.2",
+          "update_link": "https://github.com/DITT-ANVANDARNAMN/mittibis-domare-enhancer/releases/download/v2.1.2/mittibis-domare-enhancer-firefox-v2.1.2.xpi"
+        }
+      ]
+    }
+  }
+}
