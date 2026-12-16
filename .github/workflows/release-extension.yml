@@ -1,0 +1,56 @@
+name: Release Mitt iBIS MV3 Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versionsnummer (t.ex. 2.1.0)'
+        required: true
+        default: '2.1.2'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "version=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+          fi
+      - name: Bygg MV3-tillägg med GitHub update_url
+        env:
+          EXTENSION_VERSION: ${{ steps.ver.outputs.version }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: npm run build:mv3
+      - name: Paketera Chrome & Firefox ZIP
+        run: |
+          mkdir -p release-chrome release-firefox
+          cp -r public/extension-dist/content.js public/extension-dist/background.js public/extension-dist/popup.js public/extension-dist/popup.html public/extension-dist/icons public/extension-dist/README.md release-chrome/
+          cp public/extension-dist/manifest.chrome.json release-chrome/manifest.json
+          (cd release-chrome && zip -r ../mittibis-domare-enhancer-chrome-v${{ steps.ver.outputs.version }}.zip .)
+
+          cp -r public/extension-dist/content.js public/extension-dist/background.js public/extension-dist/popup.js public/extension-dist/popup.html public/extension-dist/icons public/extension-dist/README.md release-firefox/
+          cp public/extension-dist/manifest.firefox.json release-firefox/manifest.json
+          (cd release-firefox && zip -r ../mittibis-domare-enhancer-firefox-v${{ steps.ver.outputs.version }}.zip .)
+      - name: Skapa GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          files: |
+            mittibis-domare-enhancer-chrome-v${{ steps.ver.outputs.version }}.zip
+            mittibis-domare-enhancer-firefox-v${{ steps.ver.outputs.version }}.zip
+            public/extension-dist/updates.json
