@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mitt iBIS Domare Enhancer</title>
+    <style>
+      :root {
+        --bg: #F8FAFC;
+        --surface: #FFFFFF;
+        --border: #E2E8F0;
+        --ink: #0F172A;
+        --muted: #64748B;
+        --accent: #0B57D0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        width: min(100vw, 390px);
+        min-width: 300px;
+        max-width: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .popup-header {
+        padding: 12px 14px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .popup-header h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .popup-meta {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .popup-body {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      input[type="text"], input[type="number"], select {
+        width: 100%;
+        padding: 7px 9px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .inline-row {
+        display: flex;
+        gap: 6px;
+      }
+      .hint {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .series-box {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 8px;
+        max-height: 110px;
+        overflow-y: auto;
+        padding: 8px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+      }
+      .series-item {
+        display: flex !important;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px !important;
+        font-weight: 500 !important;
+        color: var(--ink) !important;
+        margin: 0 !important;
+        cursor: pointer;
+      }
+      .popup-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+      }
+      .save-msg {
+        font-size: 12px;
+        font-weight: 600;
+        color: #15803D;
+      }
+      button {
+        padding: 7px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        white-space: nowrap;
+        touch-action: manipulation;
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #FFFFFF;
+      }
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+      }
+      @media (max-width: 420px), (pointer: coarse) {
+        body {
+          width: 100%;
+        }
+        input[type="text"], input[type="number"], select {
+          font-size: 16px;
+          min-height: 40px;
+        }
+        button {
+          min-height: 40px;
+          font-size: 13px;
+        }
+      }
+      @media (max-width: 360px) {
+        .grid-2, .series-box {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+  <body>
+    <div id="popup-root"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

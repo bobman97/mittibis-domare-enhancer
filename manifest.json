@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Mitt iBIS Domare Enhancer",
+  "version": "1.0.1",
+  "description": "Förbättrar mittibis.innebandy.se med kollegamarkering, betyg, matcharvoden, restider, block-optimerare och skattekalkylator.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://mittibis.innebandy.se/*",
+    "https://nominatim.openstreetmap.org/*",
+    "https://routing.openstreetmap.de/*",
+    "https://router.project-osrm.org/*"
+  ],
+  "action": {
+    "default_title": "Mitt iBIS Domare Enhancer",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mittibis.innebandy.se/Domare/*",
+        "https://mittibis.innebandy.se/Domarersattning/*",
+        "https://mittibis.innebandy.se/DomareOvrigt/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
