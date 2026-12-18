@@ -16,7 +16,7 @@
 - **Firefox för Android (rekommenderas på mobil):** Fullt stöd via `gecko_android`. Installera din signerade `.xpi` direkt via Firefox Add-ons eller GitHub Release — både sidgränssnittet och popup-inställningarna anpassar sig automatiskt efter mobilskärmar.
 - **Edge / Kiwi / Lemur (Android) & Orion (iOS):** Ladda Chrome- eller Firefox-paketet; gränssnittet växlar automatiskt till mobilvy vid skärmbredd under 768 px med pekskärmsanpassade knappar och scrollbara tabeller.
 
-## Nyheter i v2.1.2
+## Nyheter i v1.0.1
 - Pantamera 2015 och senare klassas nu som Blå nivå (K1) med 250 kr arvode för både pojkar och flickor.
 - Full mobilanpassning för små skärmar (360–768 px), pekskärmsknappar, 16px-inmatningsfält utan auto-zoom, scrollbara menyer/tabeller, responsiv popup samt Firefox för Android-stöd (`gecko_android`).
 - Matcharvoden enligt StIBF Domarhandboken 2026/27 med klickbar redigering, automatisk iBIS-avstämning och verkliga OSRM-rutter för bil/cykel/kollektivtrafik.
