@@ -5,6 +5,11 @@
 2. Öppna chrome://extensions och aktivera "Utvecklarläge" (Developer mode).
 3. Klicka "Läs in okomprimerat tillägg" (Load unpacked) och välj mappen.
 (För automatiska uppdateringar till andra domare i Chrome: publicera ZIP-filen som "Olistad" i Chrome Web Store.)
+4. Alternativt: Installera via Chrome webshop: https://chromewebstore.google.com/detail/mitt-ibis-domare-enhancer/kchdmdjoponcheiknfpoaglikdmkkbim?authuser=0&hl=en-GB
+
+## Installation i Firefox
+1. Ladda ned och kör den signerade XPI filen under releases (till höger i menyn).
+2. Firefox installera automatiskt addinet i webbläsaren.
 
 ## Mobiltelefoner (Android & iOS)
 - **Firefox för Android (rekommenderas på mobil):** Fullt stöd via `gecko_android`. Installera din signerade `.xpi` direkt via Firefox Add-ons eller GitHub Release — både sidgränssnittet och popup-inställningarna anpassar sig automatiskt efter mobilskärmar.
