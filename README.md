@@ -6,12 +6,6 @@
 3. Klicka "Läs in okomprimerat tillägg" (Load unpacked) och välj mappen.
 (För automatiska uppdateringar till andra domare i Chrome: publicera ZIP-filen som "Olistad" i Chrome Web Store.)
 
-## Installation & auto-uppdatering i Firefox via GitHub
-1. Skapa ett GitHub-repo och lägg till updates.json i roten samt .github/workflows/release-extension.yml.
-2. Ladda upp Firefox-ZIP:en på addons.mozilla.org (välj "On your own / Unlisted") för gratis Mozilla-signering till en .xpi-fil.
-3. Lägg upp den signerade .xpi-filen på din GitHub Release (t.ex. tag v2.1.2) med filnamnet som står i updates.json.
-4. Alla domare som installerat din .xpi får därefter nya versioner helt automatiskt när du uppdaterar updates.json och släpper en ny GitHub Release.
-
 ## Mobiltelefoner (Android & iOS)
 - **Firefox för Android (rekommenderas på mobil):** Fullt stöd via `gecko_android`. Installera din signerade `.xpi` direkt via Firefox Add-ons eller GitHub Release — både sidgränssnittet och popup-inställningarna anpassar sig automatiskt efter mobilskärmar.
 - **Edge / Kiwi / Lemur (Android) & Orion (iOS):** Ladda Chrome- eller Firefox-paketet; gränssnittet växlar automatiskt till mobilvy vid skärmbredd under 768 px med pekskärmsanpassade knappar och scrollbara tabeller.
