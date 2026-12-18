@@ -1,4 +1,4 @@
-# Mitt iBIS Domare Enhancer (Manifest V3) — v2.1.2
+# Mitt iBIS Domare Enhancer (Manifest V3) — v1.0.1
 
 ## Installation i Chrome / Edge / Brave
 1. Packa upp Chrome-ZIP-filen i en mapp på datorn.
